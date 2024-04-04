@@ -17,8 +17,8 @@
 
 ## 新規ユーザーの作成手順
 
-1. CKANのコンテナ内に入る(docker exec)
-2. ckan user add {ユーザー名} を入力する
+1. CKANのコンテナ内に入る(`docker exec`)
+2. `ckan user add {ユーザー名}` を入力する
 3. メールアドレスやパスワードを入力する
 
 4. http://localhost:5000 に接続する
