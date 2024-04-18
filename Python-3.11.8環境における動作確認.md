@@ -60,7 +60,7 @@
 * `ckanext-feedback/development/external/docker-compose.dev.yml`の修正
   * 11行目`build:`の上に以下を追加
     ` image: ckan/ckan-dev:2.10.3`
-※ `development/external`に先に`git submodule`による`clone`が行われている前提で考えております。
+注意) `development/external`に先に`git submodule`による`clone`が行われている前提で考えております。
 
 * コンテナ構築
   ```
