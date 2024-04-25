@@ -6,9 +6,17 @@
 
 * `ckan-docker-base/ckan-2.10/base/Dockerfile`を修正する  
   * 1行目  
-    `FROM alpine:3.18`
-  * 25行目  
-    `python3=3.11.8-r0 \`
+    
+    ```Dockerfile
+    - FROM alpine:3.18
+    + FROM alpine:3.18
+    ```
+
+  * 35行目  
+    ```Dockerfile
+    - python3 \
+    + python3=3.11.8-r0 \
+    ```
 
 * `ckan-2.10/base`直下でimageを作成する  
   ```
@@ -18,9 +26,6 @@
 
 * `dev-requirements.txt`を`ckan-2.10/dev`直下に作成する  
   ```
-  # These are packages that are required by ckan developers - for running ckan in debug mode, running ckan tests, building the docs and to 
-  pip-compile the requirements.in file.
-  
   beautifulsoup4==4.12.2
   cookiecutter==2.5.0
   coveralls   #Let Unpinned - Requires latest coveralls
@@ -57,13 +62,14 @@
   cd ../dev
   make build
   ```
-* `ckanext-feedback/development/external/docker-compose.dev.yml`の修正  
+* `ckanext-feedback/development/external/ckan-docker/docker-compose.dev.yml`の修正  
   * 11行目`build:`の上に以下を追加  
-    ` image: ckan/ckan-dev:2.10.3`  
+    `image: ckan/ckan-dev:2.10.3`
 注意) `development/external`に先に`git submodule`による`clone`が行われている前提で考えております。  
 
 * コンテナ構築
   ```
   cd development
-  bash container_setup.sh
+  cp .env.dev external/ckan-docker/.env
+  docker compose -f external/ckan-docker/docker-compose.dev.yml -f docker-compose.yml up --build -d
   ```
