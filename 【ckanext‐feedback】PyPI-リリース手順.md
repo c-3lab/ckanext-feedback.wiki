@@ -18,29 +18,29 @@ git branch {任意のブランチ名}
 ```
 git checkout {任意のブランチ名}
 ```
-5. Python のバージョンを `3.8.16`に指定
+5. Python のバージョンを `3.10.13`に指定
 ```
-pyenv local 3.8.16
+pyenv local 3.10.13
 ```
 6. パッケージのインストール
 ```
 poetry install
 ```
-7. `.pot` ファイルを生成
-```
-poetry run poe babel-extract --version=$(python -c "import toml; print(toml.load('pyprojecttoml')  ['project']['version'])")
-```
-8. `.po`ファイル(日本語)の作成
-```
-poetry run poe babel-update --locale ja
-```
-9. `.po`ファイルで修正が必要な場合は修正を行う
-10. `pyproject.toml` のバージョンを書き換える
+7. `pyproject.toml` のバージョンを書き換える
 ```
 # pyproject.toml 3行目
 version = "X.X.X"
 ```
-11. `.po` ファイルと `pyproject.toml` の変更を `commit` し、リモートブランチへ `push
+8. `.pot` ファイルを生成
+```
+poetry run poe babel-extract --version=$(python3 -c "import toml; print(toml.load('pyproject.toml')['tool']['poetry']['version'])")
+```
+9. `.po`ファイル(日本語)の作成
+```
+poetry run poe babel-update --locale ja
+```
+10. `.po`ファイルで修正が必要な場合は修正を行う（通常、開発作業で変更済み。バージョンや生成日付の情報が差分に出る想定。）
+11. `pyproject.toml` と `.po` ファイルの変更を `commit` し、リモートブランチへ `push
 ```
 git add ckanext/feedback/i18n/ja/LC_MESSAGE/ckanext-feedback.po
 git add pyproject.toml
