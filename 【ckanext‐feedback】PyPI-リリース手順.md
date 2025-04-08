@@ -42,7 +42,7 @@ poetry run poe babel-update --locale ja
 10. `.po`ファイルで修正が必要な場合は修正を行う（通常、開発作業で変更済み。バージョンや生成日付の情報が差分に出る想定。）
 11. `pyproject.toml` と `.po` ファイルの変更を `commit` し、リモートブランチへ `push
 ```
-git add ckanext/feedback/i18n/ja/LC_MESSAGE/ckanext-feedback.po
+git add ckanext/feedback/i18n/ja/LC_MESSAGES/ckanext-feedback.po
 git add pyproject.toml
 git commit -m "{任意のコミットメッセージ}"
 git push origin {任意のブランチ名}
