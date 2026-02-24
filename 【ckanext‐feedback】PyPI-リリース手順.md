@@ -31,6 +31,13 @@ poetry install
 # pyproject.toml 3行目
 version = "X.X.X"
 ```
+8. 翻訳ファイルの更新
+
+```
+poetry run poe babel-full
+```
+
+<!--
 8. `.pot` ファイルを生成
 ```
 poetry run poe babel-extract --version=$(python3 -c "import toml; print(toml.load('pyproject.toml')['tool']['poetry']['version'])")
@@ -39,15 +46,17 @@ poetry run poe babel-extract --version=$(python3 -c "import toml; print(toml.loa
 ```
 poetry run poe babel-update --locale ja
 ```
-10. `.po`ファイルで修正が必要な場合は修正を行う（通常、開発作業で変更済み。バージョンや生成日付の情報が差分に出る想定。）
-11. `pyproject.toml` と `.po` ファイルの変更を `commit` し、リモートブランチへ `push
+-->
+ 
+9. `.po`ファイルで修正が必要な場合は修正を行う（通常、開発作業で変更済み。バージョンや生成日付の情報が差分に出る想定。）
+10. `pyproject.toml` と `.po` ファイルの変更を `commit` し、リモートブランチへ `push
 ```
 git add ckanext/feedback/i18n/ja/LC_MESSAGES/ckanext-feedback.po
 git add pyproject.toml
 git commit -m "{任意のコミットメッセージ}"
 git push origin {任意のブランチ名}
 ```
-12. PullRequestを作成し、マージ依頼
+11. PullRequestを作成し、マージ依頼
 
 ## GitHub におけるリリース
 
@@ -73,10 +82,17 @@ git push origin vX.X.X
 
 ## PyPI へのアップロード準備
 
+1. 翻訳ファイルの生成
+```
+poetry run poe babel-full
+```
+<!-- 
 1. `.mo`ファイルの作成
 ```
 poetry run poe babel-compile
 ```
+-->
+
 2. 必要なパッケージのインストールorアップデート
 ```
 python -m pip install --upgrade build
